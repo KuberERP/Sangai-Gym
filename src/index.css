@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-mono: "Share Tech Mono", monospace;
+
+  --color-gym-black: #080808;
+  --color-gym-dark: #111111;
+  --color-gym-dark2: #181818;
+  --color-gym-dark3: #222222;
+  --color-gym-red: #e01a1a;
+  --color-gym-red-hot: #ff2020;
+  --color-gym-red-dim: #7a0e0e;
+  --color-gym-steel: #3a3a3a;
+  --color-gym-steel-light: #5a5a5a;
+  --color-gym-white: #f5f5f0;
+  --color-gym-off-white: #c8c8c0;
+  --color-gym-yellow: #f5c518;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-gym-black text-gym-white font-sans overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .clip-hexagon {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .clip-parallelogram {
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .clip-parallelogram-sm {
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .text-outline {
+    -webkit-text-stroke: 1.5px var(--color-gym-white);
+    color: transparent;
+  }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 80px 80px; }
+}
+
+.animate-grid-move {
+  animation: gridMove 8s linear infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.animate-hero-float {
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+@keyframes pulsRing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.6; }
+}
+
+.animate-puls-ring {
+  animation: pulsRing 4s ease-in-out infinite;
+}
+
